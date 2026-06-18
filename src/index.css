@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0a0a0a;
+  --color-brand-card: #1a1a1a;
+  --color-brand-text: #e0e0e0;
+  --color-brand-gold: #d4af37;
+  --color-brand-red: #8b0000;
+  --color-brand-orange: #ff4500;
+  --color-brand-yellow: #ffae00;
+
+  --font-cinzel: 'Cinzel', serif;
+  --font-lato: 'Lato', sans-serif;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-lato);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cinzel);
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(135deg, var(--color-brand-red), var(--color-brand-orange), var(--color-brand-yellow));
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-brand-red), var(--color-brand-orange), var(--color-brand-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Printing logic */
+@media print {
+  body * { visibility: hidden !important; }
+
+  /* Ensure the body takes full width/height during print and strips dark background */
+  body {
+    background-color: white !important;
+  }
+
+  body.printing-a5 #print-area-a5, body.printing-a5 #print-area-a5 * { visibility: visible !important; }
+  body.printing-a5 #print-area-a5 {
+      position: absolute; left: 0; top: 0; width: 100%;
+      background: white; color: black; padding: 20px; display: block; font-size: 14px;
+      font-family: Arial, sans-serif;
+  }
+  body.printing-a5 @page { size: A5; margin: 0; }
+
+  body.printing-thermal #print-area-thermal, body.printing-thermal #print-area-thermal * { visibility: visible !important; }
+  body.printing-thermal #print-area-thermal {
+      position: absolute; left: 0; top: 0; width: 58mm; background: white; color: black; padding: 0; margin: 0; display: block;
+      font-family: 'Courier New', Courier, monospace; font-size: 12px;
+  }
+}

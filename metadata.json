@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Law Firm HM Receipt Generator",
+  "description": "A receipt generator system for a law firm with Bluetooth printing, WhatsApp sharing, and Firebase sync.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -328,6 +328,12 @@ export default function App() {
   const currentTotal = calculateTotal();
   const orderData = getOrderData(); // for print views
 
+  // Calculate current month's revenue
+  const currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
+  const currentMonthRevenue = clientsRecord
+    .filter(c => c.date && c.date.startsWith(currentMonth))
+    .reduce((sum, c) => sum + (c.amountPaid != null ? Number(c.amountPaid) : (c.paymentStatus === 'Belum Bayar' ? 0 : Number(c.total))), 0);
+
   return (
     <div className="flex flex-col h-screen w-full bg-[#0a0a0a] text-[#e0e0e0] font-sans overflow-hidden">
       {/* Top Navigation Bar */}
@@ -337,6 +343,10 @@ export default function App() {
           <span className="text-[10px] text-[#888] uppercase tracking-widest">Peguam Syarie & Pesuruhjaya Sumpah</span>
         </div>
         <div className="hidden md:flex gap-6 items-center text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 bg-[#1a1a1a] px-3 py-1.5 rounded border border-[#333]">
+            <span className="text-[10px] text-[#888]">Jualan Bulan Ini:</span>
+            <span className="text-[11px] font-bold text-green-500 font-mono">RM {currentMonthRevenue.toFixed(2)}</span>
+          </div>
           <div className="flex items-center gap-2 bg-[#1a1a1a] px-3 py-1.5 rounded border border-[#333]">
             <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#10b981]"></div>
             <span className="text-[10px]">Online Database</span>
